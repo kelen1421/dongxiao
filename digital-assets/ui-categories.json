@@ -1,0 +1,138 @@
+{
+  "groups": [
+    {
+      "name": "表格与数据",
+      "ids": [
+        "guide:kibo-table",
+        "guide:kibo-ui",
+        "guide:ant-design",
+        "guide:tanstack-table",
+        "guide:carbon-design-system",
+        "guide:geist-table",
+        "guide:saasframe-dashboard",
+        "template-library/template-assets/previews/P03.html",
+        "template-library/template-assets/previews/P04.html",
+        "template-library/template-assets/previews/P08.html",
+        "template-library/template-assets/previews/P09.html",
+        "template-library/template-assets/previews/P10.html",
+        "template-library/template-assets/previews/P11.html",
+        "template-library/template-assets/previews/P17.html",
+        "template-library/template-assets/previews/P18.html"
+      ]
+    },
+    {
+      "name": "日历与排期",
+      "ids": [
+        "guide:kibo-ui",
+        "guide:kibo-table",
+        "guide:fullcalendar",
+        "guide:toast-ui-calendar",
+        "guide:govuk-task-list",
+        "guide:dnd-kit-gallery",
+        "template-library/template-assets/previews/P15.html"
+      ]
+    },
+    {
+      "name": "导航与布局",
+      "ids": [
+        "guide:animate-ui",
+        "guide:shadcn-ui",
+        "guide:mantine",
+        "guide:allotment",
+        "guide:react-aria-tree",
+        "guide:element-plus",
+        "guide:react-bits",
+        "guide:daisyui",
+        "guide:magic-ui",
+        "guide:primer-action-list",
+        "guide:motion-primitives",
+        "guide:smoothui",
+        "guide:radix-primitives",
+        "guide:vaul",
+        "guide:saasframe-dashboard",
+        "template-library/template-assets/previews/P02.html",
+        "template-library/template-assets/previews/P14.html"
+      ]
+    },
+    {
+      "name": "搜索与选择",
+      "ids": [
+        "guide:base-ui",
+        "guide:ariakit",
+        "guide:nuxt-ui",
+        "guide:bits-ui",
+        "guide:cmdk",
+        "guide:patternfly-dual-list",
+        "guide:element-plus",
+        "guide:react-aria-tree",
+        "guide:carbon-design-system",
+        "guide:ant-design",
+        "guide:primer-action-list"
+      ]
+    },
+    {
+      "name": "编辑与对话",
+      "ids": [
+        "guide:tiptap",
+        "guide:blocknote",
+        "guide:assistant-ui",
+        "guide:ai-elements",
+        "guide:react-flow"
+      ]
+    },
+    {
+      "name": "控件与反馈",
+      "ids": [
+        "guide:ui-moments",
+        "guide:analog-ui",
+        "guide:dnd-kit-gallery",
+        "guide:motion-primitives",
+        "guide:smoothui",
+        "guide:radix-primitives",
+        "guide:vaul",
+        "guide:sonner",
+        "guide:uiverse-switches",
+        "guide:uswds-step-indicator",
+        "guide:govuk-task-list",
+        "guide:ai-elements",
+        "guide:magic-ui",
+        "guide:patternfly-dual-list"
+      ]
+    },
+    {
+      "name": "演示版式",
+      "ids": [
+        "template-library/template-assets/previews/P01.html",
+        "template-library/template-assets/previews/P02.html",
+        "template-library/template-assets/previews/P03.html",
+        "template-library/template-assets/previews/P04.html",
+        "template-library/template-assets/previews/P06.html",
+        "template-library/template-assets/previews/P08.html",
+        "template-library/template-assets/previews/P09.html",
+        "template-library/template-assets/previews/P10.html",
+        "template-library/template-assets/previews/P11.html",
+        "template-library/template-assets/previews/P12.html",
+        "template-library/template-assets/previews/P13.html",
+        "template-library/template-assets/previews/P14.html",
+        "template-library/template-assets/previews/P15.html",
+        "template-library/template-assets/previews/P16.html",
+        "template-library/template-assets/previews/P17.html",
+        "template-library/template-assets/previews/P18.html",
+        "template-library/template-assets/previews/P19.html"
+      ]
+    },
+    {
+      "name": "界面图标",
+      "ids": [
+        "curated:digital-assets/curated/lucide/camera.svg",
+        "curated:digital-assets/curated/lucide/film.svg",
+        "curated:digital-assets/curated/lucide/clapperboard.svg",
+        "curated:digital-assets/curated/lucide/layers.svg",
+        "curated:digital-assets/curated/lucide/layout-dashboard.svg",
+        "curated:digital-assets/curated/lucide/palette.svg",
+        "curated:digital-assets/curated/lucide/scan-face.svg",
+        "curated:digital-assets/curated/lucide/sparkles.svg"
+      ]
+    }
+  ]
+}

@@ -1,13 +1,13 @@
 const Studio = (() => {
   const glyphs = {"导航布局":"panel","面板切换":"panel","检索输入":"type","智能体会话":"type","内容编辑":"type","数据表格":"grid","日历看板":"grid","文件浏览":"panel","手势交互":"path","状态反馈":"path","交互控件":"track","流程画布":"path","文字动效":"type","视频剪辑":"grid","数据演出":"grid","图形标注":"type","滚动叙事":"track","界面转场":"panel","页面转场":"panel","加载循环":"track","图形变形":"path","实时画面":"track"};
-  const collections = [['UI 组件库','ui'], ['动效参考库','motion']];
+  const collections = [['UI 设计','ui'], ['动效参考库','motion'], ['UI2V 动效','motion']];
   const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   function shelves(node, assets, visible) {
     node.hidden = !visible || !assets.length;
     if (node.hidden) return;
     node.innerHTML = collections.map(([name,style]) => {
-      const count = assets.filter(a => a.collection === name).length;
-      return count ? `<button class="shelf ${style}" data-collection="${name}"><span class="art" aria-hidden="true">${'<i></i>'.repeat(style === 'ui' ? 3 : 5)}</span><span class="copy"><b>${name}</b><small>${count} 项资源</small></span><span class="go" aria-hidden="true">↗</span></button>` : '';
+      const count = assets.filter(a => style==='ui'?a.category==='UI':a.collection===name).length;
+      return count ? `<button class="shelf ${style}" ${style==='ui'?'data-cat="UI"':`data-collection="${name}"`}><span class="art" aria-hidden="true">${'<i></i>'.repeat(style === 'ui' ? 3 : 5)}</span><span class="copy"><b>${name}</b><small>${count} 项资源</small></span><span class="go" aria-hidden="true">↗</span></button>` : '';
     }).join('');
   }
   function facets(node, assets, collection, facet) {

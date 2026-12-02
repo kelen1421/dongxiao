@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI2V 动效预览</title>
+<style>
+:root{color-scheme:dark;font:13px system-ui,-apple-system,"PingFang SC",sans-serif}*{box-sizing:border-box}
+html,body,main{margin:0;width:100%;height:100%;overflow:hidden;background:#151824;color:#eff1fa}
+main{display:grid;grid-template-rows:minmax(0,1fr) auto}#stage{position:relative;min-height:0;overflow:hidden}
+iframe{border:0;position:absolute;transform-origin:0 0;background:#141723}
+#status{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;flex-direction:column;padding:12px;text-align:center;background:#202438;color:#f0f1ff;line-height:1.55}
+#status[hidden],#controls[hidden],button[hidden]{display:none}
+#controls{display:flex;align-items:center;gap:8px;height:29px;padding:2px 7px;background:#202335}
+button{border:1px solid #636882;border-radius:4px;background:#292d43;color:inherit;font:inherit;font-size:12px;min-width:34px;height:23px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #c1bfff;outline-offset:1px}input{min-width:25px;flex:1;height:15px;accent-color:#b6b3ff}
+output{font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style></head><body><main>
+<div id="stage"><div id="status" role="status"><span id="notice">正在读取动效…</span><button id="retry" type="button" hidden>重试</button></div></div>
+<div id="controls" hidden><button id="toggle" type="button">暂停</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="动效进度"><output id="time"></output></div>
+</main><script>
+'use strict';
+const revision='5416da40f53bb5dcffa6fa0760dbe15311ea375e';
+const repository='illli-studio/motions';
+const params=new URLSearchParams(location.search);
+const slug=params.get('slug')||'';
+const $=id=>document.getElementById(id);
+const stage=$('stage'),statusView=$('status'),notice=$('notice'),retry=$('retry'),controls=$('controls');
+const toggle=$('toggle'),seek=$('seek'),time=$('time');
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+let active=null,serial=0,entry='',width=1920,height=1080,duration=0,playing=false;
+function validSlug(value){return typeof value==='string'&&/^[a-z0-9][a-z0-9._-]{0,179}$/i.test(value)&&!value.includes('..')}
+function validEntry(value){return typeof value==='string'&&value.length<=300&&/\.html?$/i.test(value)&&value.split('/').every(p=>/^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$/.test(p)&&!p.includes('..'))}
+function pathFromRoot(){
+ const url=new URL(location.href), marker='/digital-assets/';
+ const index=url.pathname.indexOf(marker);
+ const prefix=index>=0?url.pathname.slice(0,index):url.hostname.endsWith('.github.io')?'/'+url.pathname.split('/')[1]:'';
+ return new URL(prefix+marker+'ui2v-source/',url.origin).href;
+}
+function origins(){
+ const path='motions/itelmn/'+encodeURIComponent(slug)+'/';
+ return [pathFromRoot()+path,'https://cdn.jsdelivr.net/gh/'+repository+'@'+revision+'/'+path,'https://raw.githubusercontent.com/'+repository+'/'+revision+'/'+path];
+}
+async function read(url,ms,max=4*1024*1024){
+ const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),ms);
+ try {
+  const r=await fetch(url,{signal:abort.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!r.ok||Number(r.headers.get('content-length'))>max)throw Error('unavailable');
+  const s=await r.text();
+  if(s.length>max)throw Error('size');
+  return s;
+ } finally {clearTimeout(timeout)}
+}
+async function discoverEntry(){
+ if(!validSlug(slug)||params.has('revision')&&params.get('revision')!==revision)throw Error('invalid');
+ if(params.has('entry')){const supplied=params.get('entry');if(!validEntry(supplied))throw Error('invalid');return supplied}
+ try{
+  const manifest=JSON.parse(await read(new URL('./ui2v-snapshot.json',location.href),3000));
+  const item=manifest.revision===revision&&manifest.items?.find(row=>row.slug===slug);
+  if(item&&validEntry(item.entry))return item.entry;
+ }catch{}
+ for(const base of origins().slice(1)){
+  try{
+   const registry=JSON.parse(await read(base+'registry-item.json',5500));
+   const file=registry.files?.find(row=>row.type==='hyperframes:composition'&&validEntry(row.path));
+   if(file)return file.path;
+  }catch{}
+ }
+ throw Error('missing');
+}
+function note(message,retryable=false){notice.textContent=message;statusView.hidden=false;retry.hidden=!retryable}
+function fit(){
+ if(!active?.frame||!stage.clientWidth||!stage.clientHeight)return;
+ const scale=Math.min(stage.clientWidth/width,stage.clientHeight/height);
+ const el=active.frame;
+ el.style.width=width+'px';el.style.height=height+'px';
+ el.style.left=((stage.clientWidth-width*scale)/2)+'px';el.style.top=((stage.clientHeight-height*scale)/2)+'px';el.style.transform='scale('+scale+')';
+}
+function seconds(value){const sec=Math.floor(value);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+function showClock(message){
+ duration=clamp(Number(message.duration)||0,0,3600);
+ const t=clamp(Number(message.time)||0,0,duration);
+ playing=message.playing===true;
+ toggle.textContent=playing?'暂停':'播放';toggle.setAttribute('aria-label',playing?'暂停动效':'播放动效');
+ seek.value=duration?Math.round(t/duration*1000):0;
+ time.textContent=seconds(t)+' / '+seconds(duration);
+}
+function send(action,position){
+ if(active?.ready)active.frame.contentWindow?.postMessage({channel:'vault-ui2v',key:active.key,action,position},'*');
+}
+toggle.onclick=()=>send(playing?'pause':'play');
+seek.oninput=()=>send('seek',Number(seek.value)*duration/1000);
+retry.onclick=()=>start();
+new ResizeObserver(fit).observe(stage);
+window.addEventListener('message',event=>{
+ const m=event.data,target=active;
+ if(!target||event.source!==target.frame.contentWindow||!m||m.channel!=='vault-ui2v'||m.key!==target.key)return;
+ if(m.type==='failed'){if(!target.ready)target.reject(Error('dependency'));return}
+ if(m.type==='ready'){
+  width=clamp(Number(m.width)||width,64,8192);height=clamp(Number(m.height)||height,64,8192);
+  target.ready=true;target.resolve();statusView.hidden=true;controls.hidden=false;fit();
+ }
+ if(target.ready&&(m.type==='ready'||m.type==='clock'))showClock(m);
+});
+
+// This function is serialized into the isolated composition frame. It uses
+// only that document and messages scoped to its parent; it owns its clock.
+function compositionDriver(key,expectsTimeline){
+ const channel='vault-ui2v';
+ let loaded=false,ready=false,failed=false,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let t=0,length=0,width=1920,height=1080,previous=0,reported=-10000;
+ let lines=[],videos=[],css=[];
+ const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+ const post=type=>parent.postMessage({channel,key,type,time:t,duration:length,width,height,playing},'*');
+ const number=(el,k,def)=>{const v=Number(el?.getAttribute(k));return Number.isFinite(v)&&v>0?v:def};
+ function discover(){
+  const root=document.querySelector('[data-composition-id]');
+  width=number(root,'data-width',1920);height=number(root,'data-height',1080);
+  const all=Object.values(window.__timelines||{}).filter(x=>x&&typeof x.totalTime==='function');
+  const main=root&&window.__timelines?.[root.getAttribute('data-composition-id')];
+  lines=main&&typeof main.totalTime==='function'?[main]:all;
+  if(!lines.length&&expectsTimeline)return false;
+  length=number(root,'data-duration',0)||Math.max(0,...lines.map(x=>Number(x.duration?.())||0));
+  videos=[...document.querySelectorAll('video,audio')];
+  if(!length)length=Math.max(0,...videos.map(v=>Number.isFinite(v.duration)?v.duration:0))||8;
+  length=clamp(length,.1,3600);
+  lines.forEach(l=>l.pause?.());
+  css=lines.length?[]:(document.getAnimations?.()||[]).filter(a=>a.effect);
+  css.forEach(a=>a.pause());
+  videos.forEach(v=>{v.muted=true;v.playsInline=true});
+  return true;
+ }
+ function paint(force=false){
+  for(const line of lines)line.totalTime(t,false);
+  if(lines.length)window.dispatchEvent(new CustomEvent('hf-seek',{detail:{time:t}}));
+  for(const a of css)a.currentTime=t*1000;
+  for(const media of videos){
+   if(media.readyState<1)continue;
+   const clip=media.closest('[data-start]')||media;
+   const start=Number(clip.getAttribute('data-start'))||0;
+   const end=start+number(clip,'data-duration',Number.isFinite(media.duration)?media.duration:length);
+   if(t<start||t>=end){if(!media.paused)media.pause();continue}
+   const offset=Number(media.getAttribute('data-media-start'))||0;
+   const desired=clamp(t-start+offset,0,Number.isFinite(media.duration)?media.duration:length);
+   if(force||Math.abs(media.currentTime-desired)>.25)try{media.currentTime=desired}catch{}
+   if(playing&&media.paused)media.play().catch(()=>{});
+   else if(!playing&&!media.paused)media.pause();
+  }
+ }
+ function failure(){if(!ready&&!failed){failed=true;post('failed')}}
+ window.addEventListener('error',event=>{
+  if(event.target?.tagName==='SCRIPT')failure();
+ },true);
+ if(!window.__hyperframes){window.__hyperframes={getVariables(){
+  try{const el=document.querySelector('[data-composition-variables]');const defs=JSON.parse(el?.getAttribute('data-composition-variables')||'[]');return Object.fromEntries(defs.map(v=>[v.id,v.default]))}catch{return {}}
+ }}}
+ window.addEventListener('message',event=>{
+  const m=event.data;if(!ready||event.source!==parent||m?.channel!==channel||m.key!==key)return;
+  if(m.action==='play')playing=true;
+  else if(m.action==='pause')playing=false;
+  else if(m.action==='seek'){playing=false;t=clamp(Number(m.position)||0,0,length)}
+  else return;
+  previous=0;paint(true);post('clock');
+ });
+ function begin(){
+  if(!loaded||ready||failed)return;
+  if(!discover()){setTimeout(begin,100);return}
+  ready=true;if(!playing)t=Math.min(length*.25,1.5);paint(true);post('ready');
+ }
+ document.addEventListener('DOMContentLoaded',()=>{loaded=true;begin()});
+ document.addEventListener('visibilitychange',()=>{previous=0;if(document.hidden)videos.forEach(v=>v.pause())});
+ function tick(now){
+  if(failed)return;
+  if(ready&&playing&&!document.hidden){
+   const dt=previous?Math.min(.2,(now-previous)/1000):0;
+   t=(t+dt)%length;paint();
+  }
+  if(ready&&now-reported>=180){post('clock');reported=now}
+  previous=now;
+  requestAnimationFrame(tick);
+ }
+ requestAnimationFrame(tick);
+}
+function parseComposition(markup,source){
+ if(!/^\s*(?:<!doctype\s+html\b|<html\b|<!--|<head\b|<style\b|<div\b)/i.test(markup))throw Error('not HTML');
+ const doc=new DOMParser().parseFromString(markup,'text/html');
+ const root=doc.querySelector('[data-composition-id]');
+ if(!root&&!/__timelines\s*[=.\[]|gsap\.timeline\s*\(/.test(markup))throw Error('not composition');
+ doc.querySelectorAll('base,meta[http-equiv="refresh" i]').forEach(el=>el.remove());
+ const base=doc.createElement('base');base.href=source;doc.head.prepend(base);
+ const size=n=>clamp(Number(n)||0,0,8192);
+ width=size(root?.getAttribute('data-width'))||1920;height=size(root?.getAttribute('data-height'))||1080;
+ return {doc,expectsTimeline:/__timelines|gsap\s*\.\s*timeline\s*\(/.test(markup)};
+}
+function dispose(){if(!active)return;clearTimeout(active.timer);active.frame.remove();active=null}
+function mount(doc,expectsTimeline,timeout){
+ const key=String(++serial)+'-'+Math.random().toString(36).slice(2);
+ const hook=doc.createElement('script');hook.textContent='('+compositionDriver.toString()+')('+JSON.stringify(key)+','+expectsTimeline+');';
+ const base=doc.querySelector('base');base.after(hook);
+ const frame=document.createElement('iframe');frame.setAttribute('sandbox','allow-scripts');frame.allow='autoplay';frame.title=slug+' 动效原件';frame.referrerPolicy='no-referrer';
+ return new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>reject(Error('startup timeout')),timeout);
+  active={key,frame,timer,ready:false,resolve:()=>{clearTimeout(timer);resolve()},reject:e=>{clearTimeout(timer);reject(e)}};
+  stage.prepend(frame);fit();frame.srcdoc='<!doctype html>\n'+doc.documentElement.outerHTML;
+ });
+}
+async function prepareRawDependencies(doc,source){
+ // Raw GitHub returns scripts and styles as text/plain with nosniff. Give
+ // package modules usable MIME types while preserving each original base URL.
+ const root=new URL('./',source).href;
+ function packageURL(ref,base){
+  try{const url=new URL(ref,base).href;return url.startsWith(root)?url:null}catch{return null}
+ }
+ function moduleData(code){
+  const bytes=new TextEncoder().encode(code);let binary='';
+  for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));
+  return 'data:text/javascript;base64,'+btoa(binary);
+ }
+ const maps=[...doc.querySelectorAll('script[type="importmap"]')];
+ const imports={},scopes={};
+ for(const el of maps){
+  const map=JSON.parse(el.textContent);Object.assign(imports,map.imports);Object.assign(scopes,map.scopes);
+ }
+ const pending=new Set(),modules=new Map();let total=0;
+ const isPath=ref=>/^(?:\.{0,2}\/|https?:)/.test(ref);
+ function modulePath(ref,base){
+  const resolved=Object.hasOwn(imports,ref)?imports[ref]:ref;
+  if(!isPath(resolved))return ref;
+  const url=packageURL(resolved,Object.hasOwn(imports,ref)?source:base);
+  if(!url)return ref;
+  pending.add(url);return url;
+ }
+ function rewrite(code,base){
+  return code.replace(/\b(from|import)(\s*\(?\s*)(["'])([^"'\r\n]+)\3/g,(all,word,space,q,ref)=>{
+   const next=modulePath(ref,base);return word+space+q+next+q;
+  }).replace(/\bimport\.meta\.url\b/g,JSON.stringify(base));
+ }
+ function safeInline(code){return code.replace(/<\/script/gi,'<\\/script')}
+ await Promise.all([...doc.querySelectorAll('script[src],link[rel~="stylesheet"][href]')].map(async el=>{
+  const isStyle=el.tagName==='LINK',ref=el.getAttribute(isStyle?'href':'src'),url=packageURL(ref,source);
+  if(!url)return;
+  if(!isStyle&&el.type==='module'){el.removeAttribute('src');el.textContent='import '+JSON.stringify(modulePath(url,source))+';';return}
+  const code=await read(url,9000,12*1024*1024);
+  if(!code.trim()||/^\s*<!doctype/i.test(code))throw Error('invalid dependency');
+  if(isStyle){
+   const style=doc.createElement('style');style.media=el.media;
+   style.textContent=code.replace(/url\(\s*(["']?)([^)'"#][^)'"]*)\1\s*\)/gi,(all,q,v)=>{
+    if(/^(?:data:|blob:|#)/i.test(v.trim()))return all;
+    try{return 'url('+JSON.stringify(new URL(v.trim(),url).href)+')'}catch{return all}
+   }).replace(/<\/style/gi,'<\\/style');el.replaceWith(style);
+  }else{el.removeAttribute('src');el.removeAttribute('integrity');el.textContent=safeInline(code)}
+ }));
+ for(const el of doc.querySelectorAll('script[type="module"]:not([src])'))el.textContent=safeInline(rewrite(el.textContent,source));
+ // A pending URL can already have been visited, including through cycles.
+ while([...pending].some(url=>!modules.has(url))){
+  const batch=[...pending].filter(url=>!modules.has(url));
+  if(pending.size>64)throw Error('module graph too large');
+  await Promise.all(batch.map(async url=>{
+   const code=await read(url,10000,8*1024*1024);
+   total+=code.length;if(total>24*1024*1024||/^\s*<!doctype/i.test(code))throw Error('module graph invalid');
+   modules.set(url,moduleData(rewrite(code,url)));
+  }));
+ }
+ if(modules.size){
+  for(const [name,ref] of Object.entries(imports)){
+   const url=packageURL(ref,source);if(modules.has(url))imports[name]=modules.get(url);
+  }
+  for(const [url,data] of modules)imports[url]=data;
+  maps.forEach(el=>el.remove());
+  const map=doc.createElement('script');map.type='importmap';
+  map.textContent=JSON.stringify({imports,scopes}).replace(/</g,'\\u003c');
+  doc.querySelector('base').after(map);
+ }
+}
+async function start(){
+ dispose();controls.hidden=true;note('正在读取动效…');
+ try{entry=await discoverEntry()}catch{note('未能读取这个快照的入口。',validSlug(slug));return}
+ const bases=origins();
+ for(let i=0;i<bases.length;i++){
+  const source=bases[i]+entry.split('/').map(encodeURIComponent).join('/');
+  try{
+   const markup=await read(source,i===0?2500:8500);
+   const {doc,expectsTimeline}=parseComposition(markup,source);
+   if(i===2)await prepareRawDependencies(doc,source);
+   await mount(doc,expectsTimeline,i===0?7000:20000);return;
+  }catch{dispose()}
+ }
+ note('动效资源暂时无法载入，可重试或从详情打开来源。',true);
+}
+start();
+</script></body></html>

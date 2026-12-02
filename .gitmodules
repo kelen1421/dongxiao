@@ -1,0 +1,3 @@
+[submodule "ui2v-source"]
+	path = digital-assets/ui2v-source
+	url = https://github.com/illli-studio/motions.git
