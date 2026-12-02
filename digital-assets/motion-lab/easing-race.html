@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>缓动曲线对照</title><style>*{box-sizing:border-box}html,body{margin:0;height:100%}body{font-family:Inter,system-ui,"PingFang SC",sans-serif;color:var(--ink);background:var(--bg);display:grid;place-items:center}main{width:min(740px,100%);padding:clamp(14px,3.8vw,35px);display:grid;gap:18px}header,footer,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1,p{margin:0}h1{font-size:clamp(20px,4.1vw,34px);letter-spacing:-.04em;line-height:1.15}header p,.hint{font-size:13px;line-height:1.5;color:var(--muted)}header p{margin-top:5px}button{font:600 13px inherit;font-family:inherit;font-size:13px;cursor:pointer;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:8px;padding:8px 13px}button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}.board{background:var(--sheet);border:1px solid var(--line);border-radius:15px;overflow:hidden}.tools{justify-content:flex-start}.hint{margin-left:auto}@media(max-width:430px){main{gap:12px}.hint{display:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+:root{--bg:#f5dfce;--ink:#4b302b;--muted:#77554d;--sheet:#fff9f1;--line:#d9b9a6;--accent:#a14437}.board{padding:15px 22px}.lane{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:20px;height:53px}.lane b{font-size:13px}.rail{position:relative;height:2px;background:repeating-linear-gradient(to right,#c8aa98 0 3px,transparent 3px 7px);margin-right:8px}.rail:after{content:"";position:absolute;right:0;top:-6px;height:14px;border-right:1px solid #bb9c89}.ball{position:absolute;z-index:1;width:18px;height:18px;border-radius:50%;top:-8px;left:0;background:var(--color);translate:-50% 0;transition:left 1.55s var(--curve)}.board.end .ball{left:100%}</style></head>
+<body><main><header><div><h1>缓动曲线对照</h1><p>相同的起点、终点与时长，只改变速度曲线。</p></div></header>
+<div class="board" id="race"><div class="lane"><b>匀速</b><span class="rail"><i class="ball" style="--curve:linear;--color:#42637b"></i></span></div><div class="lane"><b>先快后慢</b><span class="rail"><i class="ball" style="--curve:cubic-bezier(.15,.85,.32,1);--color:#ad6144"></i></span></div><div class="lane"><b>先慢后快</b><span class="rail"><i class="ball" style="--curve:cubic-bezier(.68,0,.85,.15);--color:#716085"></i></span></div></div>
+<footer><div class="tools"><button id="step">再走一程</button><button id="auto" type="button" aria-pressed="false">自动循环</button></div><span class="hint">可调参数：动程时长、三条曲线</span></footer></main>
+<script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const toggle=document.querySelector('#auto');let timer=0;
+
+function advance(){document.querySelector('#race').classList.toggle('end');}
+function autoplay(on){clearInterval(timer);timer=0;toggle.setAttribute('aria-pressed',String(on));if(on)timer=setInterval(advance,2700);}
+document.querySelector('#step').addEventListener('click',()=>{autoplay(false);advance()});
+toggle.addEventListener('click',()=>{autoplay(!timer)});
+reduced.addEventListener('change',()=>autoplay(!document.hidden&&!reduced.matches));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)autoplay(false)});
+autoplay(!document.hidden&&!reduced.matches);
+</script></body></html>

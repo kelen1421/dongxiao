@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repository": "kelen1421/dongxiao",
-  "updatedAt": "2026-12-02T15:06:43.951Z",
+  "updatedAt": "2026-12-02T15:36:42.836Z",
   "items": [
     {
       "key": "ui2v:studio-liquid-glass",
@@ -3728,6 +3728,389 @@
       ],
       "createdAt": "2026-12-02T15:06:43.951Z",
       "byteSize": 349
+    },
+    {
+      "key": "guide:kibo-table",
+      "title": "Kibo UI · 可排序表格",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "path": "digital-assets/field-guide/kibo-table.md",
+      "sourceUrl": "https://www.kibo-ui.com/components/table",
+      "repoUrl": "https://github.com/shadcnblocks/kibo",
+      "description": "点击列标题切换排序。把任务名、状态、起止日期排在同一行，比较更改顺序后还能否快速找到原来的任务。",
+      "tags": [
+        "数据表格",
+        "React",
+        "排序"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 382
+    },
+    {
+      "key": "guide:react-aria-tree",
+      "title": "React Aria · 文件树",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "path": "digital-assets/field-guide/react-aria-tree.md",
+      "sourceUrl": "https://react-aria.adobe.com/Tree",
+      "repoUrl": "https://github.com/adobe/react-spectrum",
+      "description": "用左右方向键展开和收起文件夹，再用上下键移动焦点。设计多层素材目录时，可以拿它检验选中与焦点的区分。",
+      "tags": [
+        "文件浏览",
+        "键盘操作",
+        "文件夹"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 391
+    },
+    {
+      "key": "guide:allotment",
+      "title": "Allotment · 分栏工作区",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "path": "digital-assets/field-guide/allotment.md",
+      "sourceUrl": "https://allotment.mulberryhousesoftware.com/",
+      "repoUrl": "https://github.com/johnwalley/allotment",
+      "description": "拖动两栏之间的边界，再双击复位。适合比较左侧资源树和右侧预览各自需要的最小宽度。",
+      "tags": [
+        "导航布局",
+        "React",
+        "分割面板"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 373
+    },
+    {
+      "key": "guide:dnd-kit-gallery",
+      "title": "dnd kit · 拖拽示例集",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "path": "digital-assets/field-guide/dnd-kit-gallery.md",
+      "sourceUrl": "https://examples.dndkit.com/",
+      "repoUrl": "https://github.com/clauderic/dnd-kit",
+      "description": "在示例集选择 Sortable，观察拿起一张卡片后，相邻项目何时让位。用于素材排序和看板拖放反馈。",
+      "tags": [
+        "手势交互",
+        "拖拽",
+        "排序"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 356
+    },
+    {
+      "key": "guide:govuk-task-list",
+      "title": "GOV.UK · 任务清单",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "path": "digital-assets/field-guide/govuk-task-list.md",
+      "sourceUrl": "https://design-system.service.gov.uk/components/task-list/",
+      "repoUrl": "https://github.com/alphagov/govuk-frontend",
+      "description": "对照任务名称、提示文字和右侧状态的排布。可用于把「待录入」「待检查」「已完成」放进同一张制作清单。",
+      "tags": [
+        "状态反馈",
+        "待办",
+        "进度"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 406
+    },
+    {
+      "key": "guide:patternfly-dual-list",
+      "title": "PatternFly · 双栏选择器",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "path": "digital-assets/field-guide/patternfly-dual-list.md",
+      "sourceUrl": "https://www.patternfly.org/components/dual-list-selector/",
+      "repoUrl": "https://github.com/patternfly/patternfly-react",
+      "description": "分别尝试移动单项与整组，观察东西移走后焦点和计数的位置。适合给素材包选择多个文件。",
+      "tags": [
+        "交互控件",
+        "批量选择",
+        "列表"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 398
+    },
+    {
+      "key": "guide:primer-action-list",
+      "title": "Primer · 操作列表",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "path": "digital-assets/field-guide/primer-action-list.md",
+      "sourceUrl": "https://primer.style/product/components/action-list/",
+      "repoUrl": "https://github.com/primer/react",
+      "description": "比较带图标、说明和分组的列表项。给工作台右键菜单排版时，可用它检查常用操作是否足够突出。",
+      "tags": [
+        "导航布局",
+        "菜单",
+        "信息层级"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 380
+    },
+    {
+      "key": "guide:geist-table",
+      "title": "Geist · 表格版式",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "path": "digital-assets/field-guide/geist-table.md",
+      "sourceUrl": "https://vercel.com/geist/table",
+      "repoUrl": "",
+      "description": "观察表头、单元格和分隔线的对比。把同一份数据套进表格时，先检查文字对齐与行高。",
+      "tags": [
+        "数据表格",
+        "留白",
+        "层级"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 286
+    },
+    {
+      "key": "guide:saasframe-dashboard",
+      "title": "SaaSFrame · 仪表盘图库",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "path": "digital-assets/field-guide/saasframe-dashboard.md",
+      "sourceUrl": "https://www.saasframe.io/categories/dashboard",
+      "repoUrl": "",
+      "description": "从可见样例中选两张仪表盘，比较首屏先给指标、任务还是异常。完整图库有付费访问限制。",
+      "tags": [
+        "工作台版式",
+        "实屏参考",
+        "信息层级"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 332
+    },
+    {
+      "key": "guide:uiverse-switches",
+      "title": "Uiverse · 开关设计集",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "path": "digital-assets/field-guide/uiverse-switches.md",
+      "sourceUrl": "https://uiverse.io/switches",
+      "repoUrl": "",
+      "description": "并排比较滑块的位置、明暗变化和轨道形状，挑一个在颜色减弱后依然能读出开关状态的方案。",
+      "tags": [
+        "交互控件",
+        "开关",
+        "CSS"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 294
+    },
+    {
+      "key": "guide:uswds-step-indicator",
+      "title": "USWDS · 分步进度条",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "path": "digital-assets/field-guide/uswds-step-indicator.md",
+      "sourceUrl": "https://designsystem.digital.gov/components/step-indicator/",
+      "repoUrl": "https://github.com/uswds/uswds",
+      "description": "比较已完成、当前和后续步骤的颜色与文字。适合多步导入资产时提示用户当前所在阶段。",
+      "tags": [
+        "状态反馈",
+        "步骤",
+        "表单"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 370
+    },
+    {
+      "key": "guide:formkit-autoanimate",
+      "title": "AutoAnimate · 列表增删",
+      "category": "动效",
+      "collection": "动效参考库",
+      "path": "digital-assets/field-guide/formkit-autoanimate.md",
+      "sourceUrl": "https://auto-animate.formkit.com/",
+      "repoUrl": "https://github.com/formkit/auto-animate",
+      "description": "在演示里增删项目，看其他行怎样移动来填补空位。适合在资源列表更新时保持阅读位置。",
+      "tags": [
+        "界面转场",
+        "布局",
+        "列表"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 359
+    },
+    {
+      "key": "guide:react-spring-cards",
+      "title": "React Spring · 卡片弹簧",
+      "category": "动效",
+      "collection": "动效参考库",
+      "path": "digital-assets/field-guide/react-spring-cards.md",
+      "sourceUrl": "https://www.react-spring.dev/examples",
+      "repoUrl": "https://github.com/pmndrs/react-spring",
+      "description": "从 Examples 打开 Cards Stack，拖动再放手。对比慢拖与快甩时卡片跟随手势和回位的差别。",
+      "tags": [
+        "手势交互",
+        "弹簧",
+        "卡片"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 358
+    },
+    {
+      "key": "guide:svg-artista",
+      "title": "SVG Artista · 描边动画",
+      "category": "动效",
+      "collection": "动效参考库",
+      "path": "digital-assets/field-guide/svg-artista.md",
+      "sourceUrl": "https://svgartista.net/",
+      "repoUrl": "",
+      "description": "给自己的矢量线稿设置描边与填色时间，比较先描轮廓再填色、边描边填两种读图节奏。",
+      "tags": [
+        "图形变形",
+        "SVG",
+        "描线"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 285
+    },
+    {
+      "key": "guide:easings-net",
+      "title": "Easings.net · 缓动曲线",
+      "category": "动效",
+      "collection": "动效参考库",
+      "path": "digital-assets/field-guide/easings-net.md",
+      "sourceUrl": "https://easings.net/",
+      "repoUrl": "https://github.com/ai/easings.net",
+      "description": "在同一距离下比较线性、缓入、缓出和回弹。给抽屉入场或确认反馈找合适的速度变化。",
+      "tags": [
+        "运动节奏",
+        "缓动",
+        "时间曲线"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 343
+    },
+    {
+      "key": "guide:paperjs-tadpoles",
+      "title": "Paper.js · 群体轨迹",
+      "category": "动效",
+      "collection": "动效参考库",
+      "path": "digital-assets/field-guide/paperjs-tadpoles.md",
+      "sourceUrl": "https://paperjs.org/examples/tadpoles/",
+      "repoUrl": "https://github.com/paperjs/paper.js",
+      "description": "留意运动轨迹中头部转向与尾部跟随之间的时差，用于设计光点、路线或指针尾迹。",
+      "tags": [
+        "图形变形",
+        "Canvas",
+        "跟随"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 348
+    },
+    {
+      "key": "guide:twojs-gallery",
+      "title": "Two.js · 二维动画示例",
+      "category": "动效",
+      "collection": "动效参考库",
+      "path": "digital-assets/field-guide/twojs-gallery.md",
+      "sourceUrl": "https://two.js.org/examples/",
+      "repoUrl": "https://github.com/jonobr1/two.js",
+      "description": "从示例画廊挑一组路径或几何动画，观察形状之间的遮挡和移动关系，适合做轻量动效原型。",
+      "tags": [
+        "图形变形",
+        "二维",
+        "矢量"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 352
+    },
+    {
+      "key": "guide:css-transitions-interactive",
+      "title": "Josh W. Comeau · 过渡交互实验",
+      "category": "动效",
+      "collection": "动效参考库",
+      "path": "digital-assets/field-guide/css-transitions-interactive.md",
+      "sourceUrl": "https://www.joshwcomeau.com/animation/css-transitions/",
+      "repoUrl": "",
+      "description": "逐个操作文中的演示，改变时长和缓动函数。比较鼠标进入与离开时是否需要同一套节奏。",
+      "tags": [
+        "运动节奏",
+        "CSS",
+        "悬停"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 328
+    },
+    {
+      "key": "guide:animxyz",
+      "title": "AnimXYZ · 错峰入场",
+      "category": "动效",
+      "collection": "动效参考库",
+      "path": "digital-assets/field-guide/animxyz.md",
+      "sourceUrl": "https://animxyz.com/",
+      "repoUrl": "https://github.com/ingram-projects/animxyz",
+      "description": "用 Nest & Stagger 对照同时出现和依次出现的列表，再调元素间隔，观察视线会先落在哪一行。",
+      "tags": [
+        "界面转场",
+        "CSS",
+        "序列"
+      ],
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 343
+    },
+    {
+      "key": "motion-lab:panel-focus",
+      "path": "digital-assets/motion-lab/panel-focus.html",
+      "previewPath": "digital-assets/motion-lab/panel-focus.html",
+      "title": "分栏聚焦 · 交互样例",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "在资源目录和预览之间切换。观察侧栏压缩、详情位移和内容显现如何分段完成，点击「切换布局」可逐次比较。",
+      "sourceUrl": "https://github.com/kelen1421/dongxiao/blob/main/digital-assets/motion-lab/panel-focus.html",
+      "tags": [
+        "导航布局",
+        "工作台",
+        "展开收起",
+        "库内可播放"
+      ],
+      "width": 768,
+      "height": 420,
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 4262
+    },
+    {
+      "key": "motion-lab:list-reorder",
+      "path": "digital-assets/motion-lab/list-reorder.html",
+      "previewPath": "digital-assets/motion-lab/list-reorder.html",
+      "title": "列表重排 · 交互样例",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "在默认顺序与按完成度排序之间切换。同一条任务移动到新行，名称与进度一起移动，方便跟踪位置。",
+      "sourceUrl": "https://github.com/kelen1421/dongxiao/blob/main/digital-assets/motion-lab/list-reorder.html",
+      "tags": [
+        "界面转场",
+        "FLIP",
+        "列表排序",
+        "库内可播放"
+      ],
+      "width": 768,
+      "height": 420,
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 4470
+    },
+    {
+      "key": "motion-lab:easing-race",
+      "path": "digital-assets/motion-lab/easing-race.html",
+      "previewPath": "digital-assets/motion-lab/easing-race.html",
+      "title": "缓动曲线对照 · 交互样例",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "三颗圆点同一时刻出发、同时到达，分别使用线性、先快后慢、先慢后快曲线。可暂停自动循环或再次触发。",
+      "sourceUrl": "https://github.com/kelen1421/dongxiao/blob/main/digital-assets/motion-lab/easing-race.html",
+      "tags": [
+        "运动节奏",
+        "缓动",
+        "同程对照",
+        "库内可播放"
+      ],
+      "width": 768,
+      "height": 420,
+      "createdAt": "2026-12-02T15:36:42.836Z",
+      "byteSize": 3632
     }
   ]
 }
