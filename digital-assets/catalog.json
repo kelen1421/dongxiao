@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repository": "kelen1421/dongxiao",
-  "updatedAt": "2026-11-03T02:49:44.833812+00:00",
+  "updatedAt": "2026-12-02T15:06:43.951Z",
   "items": [
     {
       "key": "ui2v:studio-liquid-glass",
@@ -2758,6 +2758,976 @@
       "createdAt": "2026-11-03T02:49:44.833812+00:00",
       "sha256": "6a7a946c4e448711a0d7a7f3aa630e9945aa9213af2513ed7090885c3bd7f0cf",
       "licensePath": "digital-assets/curated/polyhaven/SOURCE.md"
+    },
+    {
+      "key": "guide:ui-moments",
+      "path": "digital-assets/field-guide/ui-moments.md",
+      "title": "UI Moments",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "对照手势的起手、跟随和释放反馈，给工作台的拖拽操作选交互。",
+      "sourceUrl": "https://guanmo-ai.github.io/ui-moments/gallery/originals/gestures.html",
+      "repoUrl": "https://github.com/guanmo-ai/ui-moments",
+      "tags": [
+        "手势交互",
+        "拖拽",
+        "触控"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 337
+    },
+    {
+      "key": "guide:motion-primitives",
+      "path": "digital-assets/field-guide/motion-primitives.md",
+      "title": "Motion Primitives",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "点开 Morphing Dialog，观察卡片标题和主图如何跟随容器展开到详情。",
+      "sourceUrl": "https://motion-primitives.com/docs/morphing-dialog",
+      "repoUrl": "https://github.com/ibelick/motion-primitives",
+      "tags": [
+        "面板切换",
+        "React",
+        "展开"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 329
+    },
+    {
+      "key": "guide:animate-ui",
+      "path": "digital-assets/field-guide/animate-ui.md",
+      "title": "Animate UI",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "试用可收起的侧栏，比较图标模式和展开模式占用的工作区宽度。",
+      "sourceUrl": "https://animate-ui.com/docs/primitives/radix-ui/sidebar",
+      "repoUrl": "https://github.com/imskyleen/animate-ui",
+      "tags": [
+        "导航布局",
+        "React",
+        "侧栏"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 321
+    },
+    {
+      "key": "guide:analog-ui",
+      "path": "digital-assets/field-guide/analog-ui.md",
+      "title": "Analog UI",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "拖动 Dial 调节连续数值，可用于动效速度或音量面板。",
+      "sourceUrl": "https://analogui.com/docs/components/dial/",
+      "repoUrl": "https://github.com/TechSquidTV/Analog-UI",
+      "tags": [
+        "交互控件",
+        "旋钮",
+        "参数"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 294
+    },
+    {
+      "key": "guide:react-bits",
+      "path": "digital-assets/field-guide/react-bits.md",
+      "title": "React Bits",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "试点 Folder 的展开反馈，适合为素材集合设计可辨认的文件夹入口。",
+      "sourceUrl": "https://reactbits.dev/components/folder",
+      "repoUrl": "https://github.com/DavidHDev/react-bits",
+      "tags": [
+        "文件浏览",
+        "React",
+        "文件夹"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 310
+    },
+    {
+      "key": "guide:kibo-ui",
+      "path": "digital-assets/field-guide/kibo-ui.md",
+      "title": "Kibo UI",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "用日历检查发布日期，再对照 Kanban 的列与卡片，选定制作进度视图。",
+      "sourceUrl": "https://www.kibo-ui.com/components/calendar",
+      "repoUrl": "https://github.com/shadcnblocks/kibo",
+      "extraUrl": "https://www.kibo-ui.com/components/kanban",
+      "tags": [
+        "日历看板",
+        "React",
+        "项目排期"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 374
+    },
+    {
+      "key": "guide:shadcn-ui",
+      "path": "digital-assets/field-guide/shadcn-ui.md",
+      "title": "shadcn/ui",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "在 Sidebar Blocks 中对照可折叠、嵌套和双侧栏，挑工作台的导航骨架。",
+      "sourceUrl": "https://ui.shadcn.com/blocks/sidebar",
+      "repoUrl": "https://github.com/shadcn-ui/ui",
+      "tags": [
+        "导航布局",
+        "React",
+        "侧栏"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 297
+    },
+    {
+      "key": "guide:base-ui",
+      "path": "digital-assets/field-guide/base-ui.md",
+      "title": "Base UI",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "用键盘操作 Combobox，对照输入、选中和关闭的焦点位置。",
+      "sourceUrl": "https://base-ui.com/react/components/combobox",
+      "repoUrl": "https://github.com/mui/base-ui",
+      "tags": [
+        "检索输入",
+        "React",
+        "组合框"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 290
+    },
+    {
+      "key": "guide:ariakit",
+      "path": "digital-assets/field-guide/ariakit.md",
+      "title": "Ariakit",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "查看 Command 示例，用方向键和回车验证跨分组命令的选取路径。",
+      "sourceUrl": "https://ariakit.com/examples/dialog-combobox-command-menu",
+      "repoUrl": "https://github.com/ariakit/ariakit",
+      "tags": [
+        "检索输入",
+        "React",
+        "命令菜单"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 318
+    },
+    {
+      "key": "guide:mantine",
+      "path": "digital-assets/field-guide/mantine.md",
+      "title": "Mantine",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "调整 AppShell 的顶栏、侧栏与主内容边界，对照窄屏折叠行为。",
+      "sourceUrl": "https://mantine.dev/core/app-shell/",
+      "repoUrl": "https://github.com/mantinedev/mantine",
+      "tags": [
+        "导航布局",
+        "React",
+        "响应式"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 294
+    },
+    {
+      "key": "guide:ant-design",
+      "path": "digital-assets/field-guide/ant-design.md",
+      "title": "Ant Design",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "试用表格的排序与筛选，并观察固定列在横向滚动时的位置。",
+      "sourceUrl": "https://ant.design/components/table/",
+      "repoUrl": "https://github.com/ant-design/ant-design",
+      "tags": [
+        "数据表格",
+        "React",
+        "筛选"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 297
+    },
+    {
+      "key": "guide:ai-elements",
+      "path": "digital-assets/field-guide/ai-elements.md",
+      "title": "AI Elements",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "用 Tool 组件区分正在调用、参数输入和结果返回，设计智能体的执行记录。",
+      "sourceUrl": "https://elements.ai-sdk.dev/components/tool",
+      "repoUrl": "https://github.com/vercel/ai-elements",
+      "tags": [
+        "智能体会话",
+        "React",
+        "工具调用"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 332
+    },
+    {
+      "key": "guide:assistant-ui",
+      "path": "digital-assets/field-guide/assistant-ui.md",
+      "title": "assistant-ui",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "对照 Thread 的滚动、消息列表和输入区，检查长回复时的阅读位置。",
+      "sourceUrl": "https://www.assistant-ui.com/elements/thread",
+      "repoUrl": "https://github.com/assistant-ui/assistant-ui",
+      "tags": [
+        "智能体会话",
+        "React",
+        "消息流"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 328
+    },
+    {
+      "key": "guide:tanstack-table",
+      "path": "digital-assets/field-guide/tanstack-table.md",
+      "title": "TanStack Table",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "对照 sorting 示例中列状态与行顺序，适合做资产清单的自定义排序。",
+      "sourceUrl": "https://tanstack.com/table/latest/docs/framework/react/examples/sorting",
+      "repoUrl": "https://github.com/TanStack/table",
+      "tags": [
+        "数据表格",
+        "React",
+        "排序"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 338
+    },
+    {
+      "key": "guide:react-flow",
+      "path": "digital-assets/field-guide/react-flow.md",
+      "title": "React Flow",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "从节点与连线示例开始，比较平移、缩放和选中节点时的操作范围。",
+      "sourceUrl": "https://reactflow.dev/examples",
+      "repoUrl": "https://github.com/xyflow/xyflow",
+      "tags": [
+        "流程画布",
+        "React",
+        "节点"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 292
+    },
+    {
+      "key": "guide:fullcalendar",
+      "path": "digital-assets/field-guide/fullcalendar.md",
+      "title": "FullCalendar",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "切换月、周和列表视图，挑适合选题排期的时间粒度。",
+      "sourceUrl": "https://fullcalendar.io/demos",
+      "repoUrl": "https://github.com/fullcalendar/fullcalendar",
+      "tags": [
+        "日历看板",
+        "日程",
+        "排期"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 288
+    },
+    {
+      "key": "guide:tiptap",
+      "path": "digital-assets/field-guide/tiptap.md",
+      "title": "Tiptap",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "查看富文本编辑示例，比较悬浮菜单与正文选区之间的位置。",
+      "sourceUrl": "https://tiptap.dev/docs/examples",
+      "repoUrl": "https://github.com/ueberdosis/tiptap",
+      "tags": [
+        "内容编辑",
+        "富文本",
+        "编辑器"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 292
+    },
+    {
+      "key": "guide:blocknote",
+      "path": "digital-assets/field-guide/blocknote.md",
+      "title": "BlockNote",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "对照块编辑、插入菜单和拖动排序，适合拆分口播或分镜稿。",
+      "sourceUrl": "https://www.blocknotejs.org/examples",
+      "repoUrl": "https://github.com/TypeCellOS/BlockNote",
+      "tags": [
+        "内容编辑",
+        "块编辑",
+        "文案"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 299
+    },
+    {
+      "key": "guide:element-plus",
+      "path": "digital-assets/field-guide/element-plus.md",
+      "title": "Element Plus",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "查看 Tree 的层级、选中与过滤行为，用于项目目录和多层分类。",
+      "sourceUrl": "https://element-plus.org/en-US/component/tree.html",
+      "repoUrl": "https://github.com/element-plus/element-plus",
+      "tags": [
+        "文件浏览",
+        "Vue",
+        "目录树"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 321
+    },
+    {
+      "key": "guide:nuxt-ui",
+      "path": "digital-assets/field-guide/nuxt-ui.md",
+      "title": "Nuxt UI",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "打开 Command Palette，对照输入结果、分组和快捷键提示的层级。",
+      "sourceUrl": "https://ui.nuxt.com/docs/components/command-palette",
+      "repoUrl": "https://github.com/nuxt/ui",
+      "tags": [
+        "检索输入",
+        "Vue",
+        "命令面板"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 300
+    },
+    {
+      "key": "guide:bits-ui",
+      "path": "digital-assets/field-guide/bits-ui.md",
+      "title": "Bits UI",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "用 Command 示例验证结果项的键盘遍历与空结果状态。",
+      "sourceUrl": "https://bits-ui.com/docs/components/command",
+      "repoUrl": "https://github.com/huntabyte/bits-ui",
+      "tags": [
+        "检索输入",
+        "Svelte",
+        "命令菜单"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 292
+    },
+    {
+      "key": "guide:carbon-design-system",
+      "path": "digital-assets/field-guide/carbon-design-system.md",
+      "title": "Carbon Design System",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "阅读数据表的选择、筛选与批量操作规范，安排高密度操作栏。",
+      "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines",
+      "repoUrl": "https://github.com/carbon-design-system/carbon",
+      "tags": [
+        "数据表格",
+        "企业后台",
+        "批量操作"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 381
+    },
+    {
+      "key": "guide:daisyui",
+      "path": "digital-assets/field-guide/daisyui.md",
+      "title": "daisyUI",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "在宽屏和窄屏试用 Drawer，检查遮罩、展开按钮和内容区的关系。",
+      "sourceUrl": "https://daisyui.com/components/drawer/",
+      "repoUrl": "https://github.com/saadeghi/daisyui",
+      "tags": [
+        "导航布局",
+        "Tailwind",
+        "抽屉"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 298
+    },
+    {
+      "key": "guide:smoothui",
+      "path": "digital-assets/field-guide/smoothui.md",
+      "title": "SmoothUI",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "比较收起和展开的卡片信息量，适合给资源卡增加二级说明。",
+      "sourceUrl": "https://smoothui.dev/docs/components/expandable-cards",
+      "repoUrl": "https://github.com/educlopez/smoothui",
+      "tags": [
+        "面板切换",
+        "React",
+        "展开卡片"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 315
+    },
+    {
+      "key": "guide:magic-ui",
+      "path": "digital-assets/field-guide/magic-ui.md",
+      "title": "Magic UI",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "沿 Dock 移动指针，观察图标放大与命中范围，适合常用工具入口。",
+      "sourceUrl": "https://magicui.design/docs/components/dock",
+      "repoUrl": "https://github.com/magicuidesign/magicui",
+      "tags": [
+        "导航布局",
+        "React",
+        "Dock"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 306
+    },
+    {
+      "key": "guide:radix-primitives",
+      "path": "digital-assets/field-guide/radix-primitives.md",
+      "title": "Radix Primitives",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "检查 Dialog 的打开、关闭与焦点返回，作为预览弹窗的交互参考。",
+      "sourceUrl": "https://www.radix-ui.com/primitives/docs/components/dialog",
+      "repoUrl": "https://github.com/radix-ui/primitives",
+      "tags": [
+        "面板切换",
+        "React",
+        "弹窗"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 328
+    },
+    {
+      "key": "guide:cmdk",
+      "path": "digital-assets/field-guide/cmdk.md",
+      "title": "cmdk",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "在命令菜单中搜索并连续切换选项，用于跨项目快速跳转。",
+      "sourceUrl": "https://cmdk.paco.me/",
+      "repoUrl": "https://github.com/pacocoursey/cmdk",
+      "tags": [
+        "检索输入",
+        "React",
+        "快捷指令"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 274
+    },
+    {
+      "key": "guide:sonner",
+      "path": "digital-assets/field-guide/sonner.md",
+      "title": "Sonner",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "试用通知的出现、堆叠与消失，适合保存成功或同步失败的提示。",
+      "sourceUrl": "https://sonner.emilkowal.ski/",
+      "repoUrl": "https://github.com/emilkowalski/sonner",
+      "tags": [
+        "状态反馈",
+        "React",
+        "通知"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 290
+    },
+    {
+      "key": "guide:vaul",
+      "path": "digital-assets/field-guide/vaul.md",
+      "title": "Vaul",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "从屏幕底部拖出 Drawer，比较半展开与全展开的详情布局。",
+      "sourceUrl": "https://vaul.emilkowal.ski/",
+      "repoUrl": "https://github.com/emilkowalski/vaul",
+      "tags": [
+        "面板切换",
+        "React",
+        "移动端"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 276
+    },
+    {
+      "key": "guide:toast-ui-calendar",
+      "path": "digital-assets/field-guide/toast-ui-calendar.md",
+      "title": "TOAST UI Calendar",
+      "category": "UI",
+      "collection": "UI 组件库",
+      "description": "比较日历上的跨天事件与密集时段，适合安排多条内容并行制作。",
+      "sourceUrl": "https://ui.toast.com/tui-calendar",
+      "repoUrl": "https://github.com/nhn/tui.calendar",
+      "tags": [
+        "日历看板",
+        "日程",
+        "任务"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 303
+    },
+    {
+      "key": "guide:gsap-scrolltrigger",
+      "path": "digital-assets/field-guide/gsap-scrolltrigger.md",
+      "title": "GSAP ScrollTrigger",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "把滚动进度映射到时间线，查看固定镜头和连续揭示的触发区间。",
+      "sourceUrl": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/",
+      "repoUrl": "https://github.com/greensock/GSAP",
+      "tags": [
+        "滚动叙事",
+        "时间线",
+        "滚动"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 322
+    },
+    {
+      "key": "guide:motion",
+      "path": "digital-assets/field-guide/motion.md",
+      "title": "Motion",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "从布局和手势示例选择一个动作，比较起停速度与弹性回位。",
+      "sourceUrl": "https://motion.dev/examples",
+      "repoUrl": "https://github.com/motiondivision/motion",
+      "tags": [
+        "界面转场",
+        "弹簧",
+        "布局"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 288
+    },
+    {
+      "key": "guide:anime-js",
+      "path": "digital-assets/field-guide/anime-js.md",
+      "title": "Anime.js",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "对照 morphTo 的前后轮廓，试做图标到图形的连续变换。",
+      "sourceUrl": "https://animejs.com/documentation/svg/morphto/",
+      "repoUrl": "https://github.com/juliangarnier/anime",
+      "tags": [
+        "图形变形",
+        "SVG",
+        "形状"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 295
+    },
+    {
+      "key": "guide:barba-js",
+      "path": "digital-assets/field-guide/barba-js.md",
+      "title": "Barba.js",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "按离开与进入两个阶段拆解换页，安排全屏遮罩的切换时机。",
+      "sourceUrl": "https://barba.js.org/docs/advanced/transitions/",
+      "repoUrl": "https://github.com/barbajs/barba",
+      "tags": [
+        "页面转场",
+        "页面",
+        "生命周期"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 308
+    },
+    {
+      "key": "guide:swup",
+      "path": "digital-assets/field-guide/swup.md",
+      "title": "Swup",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "跟示例观察页面替换和 CSS 过渡，适合连续浏览作品集。",
+      "sourceUrl": "https://swup.js.org/getting-started/how-it-works/",
+      "repoUrl": "https://github.com/swup/swup",
+      "tags": [
+        "页面转场",
+        "CSS",
+        "导航"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 286
+    },
+    {
+      "key": "guide:view-transitions",
+      "path": "digital-assets/field-guide/view-transitions.md",
+      "title": "View Transitions",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "查看同名元素跨视图的过渡，用于从缩略图进入全屏预览。",
+      "sourceUrl": "https://developer.chrome.com/docs/web-platform/view-transitions",
+      "repoUrl": "",
+      "tags": [
+        "页面转场",
+        "浏览器",
+        "共享元素"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 281
+    },
+    {
+      "key": "guide:lenis",
+      "path": "digital-assets/field-guide/lenis.md",
+      "title": "Lenis",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "用不同滚轮速度检验滚动惯性，观察长页镜头之间的衔接。",
+      "sourceUrl": "https://lenis.dev/",
+      "repoUrl": "https://github.com/darkroomengineering/lenis",
+      "tags": [
+        "滚动叙事",
+        "惯性",
+        "滚轮"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 279
+    },
+    {
+      "key": "guide:animate-css",
+      "path": "digital-assets/field-guide/animate-css.md",
+      "title": "Animate.css",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "从现成入场与退场动作中比较同一标题的方向、时长和停顿。",
+      "sourceUrl": "https://animate.style/",
+      "repoUrl": "https://github.com/animate-css/animate.css",
+      "tags": [
+        "状态反馈",
+        "CSS",
+        "入场"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 287
+    },
+    {
+      "key": "guide:animista",
+      "path": "digital-assets/field-guide/animista.md",
+      "title": "Animista",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "在浏览器调节缓动与方向，再导出关键帧，用于快速比较动作版本。",
+      "sourceUrl": "https://animista.net/",
+      "repoUrl": "",
+      "tags": [
+        "状态反馈",
+        "CSS",
+        "曲线"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 231
+    },
+    {
+      "key": "guide:hamburgers",
+      "path": "digital-assets/field-guide/hamburgers.md",
+      "title": "Hamburgers",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "比较三线菜单变为关闭图标的转动和位移，选低干扰的导航反馈。",
+      "sourceUrl": "https://jonsuh.com/hamburgers/",
+      "repoUrl": "https://github.com/jonsuh/hamburgers",
+      "tags": [
+        "状态反馈",
+        "CSS",
+        "菜单"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 294
+    },
+    {
+      "key": "guide:loading-io-css",
+      "path": "digital-assets/field-guide/loading-io-css.md",
+      "title": "loading.io CSS",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "查看纯 CSS 加载循环，选择适合短等待状态的明暗和节拍。",
+      "sourceUrl": "https://loading.io/css/",
+      "repoUrl": "https://github.com/loadingio/css-spinner",
+      "tags": [
+        "加载循环",
+        "CSS",
+        "指示器"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 288
+    },
+    {
+      "key": "guide:spinkit",
+      "path": "digital-assets/field-guide/spinkit.md",
+      "title": "SpinKit",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "比较方块、圆点等循环节奏，适合预览或渲染等待界面。",
+      "sourceUrl": "https://tobiasahlin.com/spinkit/",
+      "repoUrl": "https://github.com/tobiasahlin/SpinKit",
+      "tags": [
+        "加载循环",
+        "CSS",
+        "节奏"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 283
+    },
+    {
+      "key": "guide:codrops-text-trail",
+      "path": "digital-assets/field-guide/codrops-text-trail.md",
+      "title": "Codrops Text Trail",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "移动指针观察文字残影的间距和衰减，用于标题演出实验。",
+      "sourceUrl": "https://tympanus.net/Development/TextTrailEffect/",
+      "repoUrl": "https://github.com/codrops/TextTrailEffect",
+      "tags": [
+        "文字动效",
+        "轨迹",
+        "排版"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 321
+    },
+    {
+      "key": "guide:typed-js",
+      "path": "digital-assets/field-guide/typed-js.md",
+      "title": "Typed.js",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "跟示例调整逐字出现、删除与停顿，适合屏幕终端文字。",
+      "sourceUrl": "https://mattboldt.com/demos/typed-js/",
+      "repoUrl": "https://github.com/mattboldt/typed.js",
+      "tags": [
+        "文字动效",
+        "打字",
+        "停顿"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 291
+    },
+    {
+      "key": "guide:remotion-transitions",
+      "path": "digital-assets/field-guide/remotion-transitions.md",
+      "title": "Remotion Transitions",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "对照转场时长与前后片段的重叠，给网页动画导出视频时精确卡帧。",
+      "sourceUrl": "https://www.remotion.dev/docs/transitions/",
+      "repoUrl": "https://github.com/remotion-dev/remotion",
+      "tags": [
+        "视频剪辑",
+        "React",
+        "逐帧"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 325
+    },
+    {
+      "key": "guide:motion-canvas",
+      "path": "digital-assets/field-guide/motion-canvas.md",
+      "title": "Motion Canvas",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "从官方 examples 打开完整工程，观察旁白提示与解释动画的时间关系。",
+      "sourceUrl": "https://github.com/motion-canvas/examples",
+      "repoUrl": "https://github.com/motion-canvas/examples",
+      "tags": [
+        "视频剪辑",
+        "时间线",
+        "代码动画"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 329
+    },
+    {
+      "key": "guide:theatre-js",
+      "path": "digital-assets/field-guide/theatre-js.md",
+      "title": "Theatre.js",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "查看可视化关键帧编辑与播放，适合给中段演出调整镜头节奏。",
+      "sourceUrl": "https://www.theatrejs.com/",
+      "repoUrl": "https://github.com/theatre-js/theatre",
+      "tags": [
+        "视频剪辑",
+        "关键帧",
+        "编排"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 294
+    },
+    {
+      "key": "guide:three-js",
+      "path": "digital-assets/field-guide/three-js.md",
+      "title": "Three.js",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "从 Unreal Bloom 示例检查高光溢出的范围，适合科技感镜头。",
+      "sourceUrl": "https://threejs.org/examples/#webgl_postprocessing_unreal_bloom",
+      "repoUrl": "https://github.com/mrdoob/three.js",
+      "tags": [
+        "实时画面",
+        "WebGL",
+        "辉光"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 315
+    },
+    {
+      "key": "guide:d3-observable",
+      "path": "digital-assets/field-guide/d3-observable.md",
+      "title": "D3 / Observable",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "观察排名条交换位置时标签如何跟随，适合跨时间的榜单演示。",
+      "sourceUrl": "https://observablehq.com/@d3/bar-chart-race",
+      "repoUrl": "",
+      "tags": [
+        "数据演出",
+        "排名",
+        "可视化"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 260
+    },
+    {
+      "key": "guide:scroll-driven-animations",
+      "path": "digital-assets/field-guide/scroll-driven-animations.md",
+      "title": "Scroll-driven Animations",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "查看滚动驱动的进度与视口时间轴，挑选适合长页解释的场景。",
+      "sourceUrl": "https://scroll-driven-animations.style/",
+      "repoUrl": "",
+      "tags": [
+        "滚动叙事",
+        "CSS",
+        "时间轴"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 262
+    },
+    {
+      "key": "guide:curtains-js",
+      "path": "digital-assets/field-guide/curtains-js.md",
+      "title": "curtains.js",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "在示例中观察页面图像的波动和位移，适合照片到影像的过渡。",
+      "sourceUrl": "https://www.curtainsjs.com/examples/",
+      "repoUrl": "https://github.com/martinlaxenaire/curtainsjs",
+      "tags": [
+        "实时画面",
+        "WebGL",
+        "纹理"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 309
+    },
+    {
+      "key": "guide:rough-notation",
+      "path": "digital-assets/field-guide/rough-notation.md",
+      "title": "Rough Notation",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "对照下划线、圈选和方框显现的速度，在口播对应词上做强调。",
+      "sourceUrl": "https://roughnotation.com/",
+      "repoUrl": "https://github.com/rough-stuff/rough-notation",
+      "tags": [
+        "图形标注",
+        "手绘",
+        "划线"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 303
+    },
+    {
+      "key": "guide:gl-transitions",
+      "path": "digital-assets/field-guide/gl-transitions.md",
+      "title": "GL Transitions",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "从双画面图库比较擦除、翻转和溶解，挑中段镜头之间的衔接。",
+      "sourceUrl": "https://gl-transitions.com/gallery",
+      "repoUrl": "https://github.com/gl-transitions/gl-transitions",
+      "tags": [
+        "视频剪辑",
+        "GLSL",
+        "画面切换"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 318
+    },
+    {
+      "key": "guide:the-book-of-shaders",
+      "path": "digital-assets/field-guide/the-book-of-shaders.md",
+      "title": "The Book of Shaders",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "对照示例中的空间坐标与时间参数，用于制作可循环的纹理背景。",
+      "sourceUrl": "https://thebookofshaders.com/examples/",
+      "repoUrl": "https://github.com/patriciogonzalezvivo/thebookofshaders",
+      "tags": [
+        "实时画面",
+        "GLSL",
+        "程序纹理"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 338
+    },
+    {
+      "key": "guide:css-motion-path",
+      "path": "digital-assets/field-guide/css-motion-path.md",
+      "title": "CSS Motion Path",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "用 offset-path 指定轨迹，再改变 offset-distance，做沿路径移动的图形。",
+      "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/CSS/offset-path",
+      "repoUrl": "",
+      "tags": [
+        "图形变形",
+        "CSS",
+        "路径"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 276
+    },
+    {
+      "key": "guide:remotion-captions",
+      "path": "digital-assets/field-guide/remotion-captions.md",
+      "title": "Remotion Captions",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "查看字幕时间数据与分词高亮的接口，便于将口播字幕对齐到视频帧。",
+      "sourceUrl": "https://www.remotion.dev/docs/captions/",
+      "repoUrl": "https://github.com/remotion-dev/remotion",
+      "tags": [
+        "文字动效",
+        "字幕",
+        "逐帧"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 323
+    },
+    {
+      "key": "guide:chart-js",
+      "path": "digital-assets/field-guide/chart-js.md",
+      "title": "Chart.js",
+      "category": "动效",
+      "collection": "动效参考库",
+      "description": "检查 progressive line 样例的逐点绘制，让口播中的增长趋势有可见进程。",
+      "sourceUrl": "https://www.chartjs.org/docs/latest/samples/animations/progressive-line.html",
+      "repoUrl": "https://github.com/chartjs/Chart.js",
+      "tags": [
+        "数据演出",
+        "折线图",
+        "进度"
+      ],
+      "createdAt": "2026-12-02T15:06:43.951Z",
+      "byteSize": 349
     }
   ]
 }
