@@ -1,5 +1,4 @@
 const Studio = (() => {
-  const glyphs = {"导航布局":"panel","面板切换":"panel","检索输入":"type","智能体会话":"type","内容编辑":"type","数据表格":"grid","日历看板":"grid","文件浏览":"panel","手势交互":"path","状态反馈":"path","交互控件":"track","流程画布":"path","文字动效":"type","视频剪辑":"grid","数据演出":"grid","图形标注":"type","滚动叙事":"track","界面转场":"panel","页面转场":"panel","加载循环":"track","图形变形":"path","实时画面":"track"};
   const collections = [['UI 设计','ui'], ['动效参考库','motion'], ['UI2V 动效','motion']];
   const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   function shelves(node, assets, visible) {
@@ -18,11 +17,6 @@ const Studio = (() => {
     const choices = ['',...new Set(assets.filter(a => a.collection === collection).map(a => a.tags?.[0]).filter(Boolean))];
     node.innerHTML = choices.map(name => `<button data-facet="${escape(name)}" aria-pressed="${name === facet}">${escape(name || '全部用途')}</button>`).join('');
   }
-  function specimen(asset) {
-    const name = asset.tags?.[0] || '';
-    const tone = [...name].reduce((n,c) => n + c.codePointAt(0), 0) % 6;
-    return `<span class="specimen" data-tone="${tone}" aria-hidden="true"><span class="glyph ${glyphs[name] || 'panel'}"><i></i><i></i><i></i></span></span>`;
-  }
   function detail(node, asset) {
     const box = document.createElement('div');
     box.className = 'guide-detail';
@@ -36,5 +30,5 @@ const Studio = (() => {
     }
     box.append(links); node.replaceChildren(box);
   }
-  return {shelves,facets,specimen,detail};
+  return {shelves,facets,detail};
 })();
