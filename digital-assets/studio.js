@@ -5,10 +5,12 @@ const Studio = (() => {
   function shelves(node, assets, visible) {
     node.hidden = !visible || !assets.length;
     if (node.hidden) return;
-    node.innerHTML = collections.map(([name,style]) => {
-      const count = assets.filter(a => style==='ui'?a.category==='UI':a.collection===name).length;
-      return count ? `<button class="shelf ${style}" ${style==='ui'?'data-cat="UI"':`data-collection="${name}"`}><span class="art" aria-hidden="true">${'<i></i>'.repeat(style === 'ui' ? 3 : 5)}</span><span class="copy"><b>${name}</b><small>${count} 项资源</small></span><span class="go" aria-hidden="true">↗</span></button>` : '';
-    }).join('');
+    const art = ['collection-ui','collection-motion','collection-ui2v'];
+    node.innerHTML = '<h2>专题集合</h2><div class="collection-grid">'+collections.map(([name,style],i) => {
+      const count=assets.filter(a=>style==='ui'?a.category==='UI':a.collection===name).length;
+      if(!count)return '';
+      return `<button class="collection-tile" ${style==='ui'?'data-cat="UI"':`data-collection="${name}"`}><img src="art/${art[i]}.webp" width="640" height="280" alt=""><span class="tile-caption"><strong>${name}</strong><small>${count.toLocaleString('zh-CN')} 项资源</small></span></button>`;
+    }).join('')+'</div>';
   }
   function facets(node, assets, collection, facet) {
     node.hidden = !collections.some(([name]) => name === collection);

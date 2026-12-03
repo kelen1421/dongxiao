@@ -7,22 +7,22 @@
   let peeking = null;
 
   const styles = `
-    :host{display:block;position:relative;min-width:0;color:#252a40}
+    :host{display:block;position:relative;min-width:0;color:#1d1d1f}
     [hidden]{display:none!important}
-    .surface{display:none;background:#f0f1f7}
+    .surface{display:none;background:#f5f5f7}
     :host([data-peek]) .surface{display:block;position:absolute;inset:0;pointer-events:none}
     :host([data-playing]) slot{display:none}
     :host([data-playing]) .surface{display:block}
     .stage{width:100%;height:clamp(204px,16vw,270px);position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate}
     :host([data-peek]) .stage{height:100%}
-    iframe{display:block;border:0;width:100%;height:100%;background:#fafaff}
+    iframe{display:block;border:0;width:100%;height:100%;background:#fafafa}
     iframe.fitted{position:absolute;transform-origin:top left}
     video,img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
     audio{width:calc(100% - 20px);max-width:440px}
     .bar{box-sizing:border-box;display:flex;align-items:center;gap:2px;min-height:38px;padding:2px 5px;background:#fff;border-top:1px solid #dee0ec;color:#404663}
     .bar span{margin-right:auto;padding-left:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 11px/1.35 system-ui,sans-serif}
     button{color:inherit;background:transparent;border:0;cursor:pointer;border-radius:5px;min-width:30px;height:30px;display:grid;place-items:center}
-    button:focus-visible{outline:2px solid #515ade}button:hover{background:#eaecfb;color:#393dc0}button:disabled{opacity:.30;cursor:default}svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+    button:focus-visible{outline:2px solid #0071e3}button:hover{background:#e5effa;color:#0066cc}button:disabled{opacity:.30;cursor:default}svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
     .error{font:13px/1.6 system-ui;padding:12px;color:#4d5269}
     :host([data-peek]) .bar{display:none}
     .surface:fullscreen{display:flex;flex-flow:column;height:100%;width:100%}
