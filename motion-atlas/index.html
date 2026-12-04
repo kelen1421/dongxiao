@@ -67,6 +67,130 @@
 @media(max-width:850px){.mast-inner,.content{width:calc(100% - 32px)}.workbench{gap:12px;grid-template-columns:216px minmax(0,1fr)}.viewer{padding:15px}.intro{margin:23px 0 19px}}
 @media(max-width:680px){.mast-inner{height:52px;gap:10px}.brand-division,.mast-sub{display:none}.workbench{display:flex;flex-direction:column}.viewer,aside{width:100%}.viewer{order:-1}.intro{align-items:center}.intro p{font-size:14px;max-width:230px}.mobile-jump{display:inline-block;white-space:nowrap;text-decoration:none;background:#ece8fa;border-radius:7px;padding:7px 10px;color:#513f9e;font-size:14px}.effect-head{margin-bottom:12px}.effect-head h2{font-size:25px}.effect-head p{font-size:15px}.viewer{padding:15px}.stage-head{height:32px}#web-interaction-gallery .wi-stage{height:230px}.catalog-head{padding:13px}.wi-group .btn{min-height:39px}#web-interaction-gallery .wi-catalogue{max-height:400px}.first-controls{gap:8px}.wi-status{font-size:13px}footer{align-items:flex-start}footer span:last-child{max-width:65%}.reduce{font-size:13px}}
 #scroll-hint{margin-top:6px;font-size:14px;color:var(--muted-ink)}
+
+/* The plate behind the samples provides detail for the glass to transmit. */
+#web-interaction-gallery .wi-stage {
+  --light-x: 28%;
+  --light-y: 8%;
+  --glass-filter: blur(3px) saturate(155%) contrast(1.08);
+  --glass-wall: linear-gradient(142deg, #ecffff3b, #b3bfff0c 30%, #274a742c 62%, #bca9ff40);
+  --glass-glint: radial-gradient(ellipse at var(--light-x) var(--light-y), #ffffff61, #ffffff08 28%, transparent 53%);
+  --glass-edge: inset 1px 2px 2px #efffffcb, inset -1px -2px 2px #c7bdff99,
+    inset 4px 4px 10px #9ff7ff2e, inset -4px -5px 11px #978bfd3b, 0 7px 17px #08102645;
+  --primary-foreground: #fff;
+  --secondary-foreground: #f7fcff;
+  --foreground: #e3f8ff;
+  background-color: #17283f;
+  background-image:
+    radial-gradient(ellipse at 12% 128%, transparent 0 42%, #71efed39 46%, #a6ffff5b 48%, transparent 57%),
+    radial-gradient(ellipse at 88% -70%, transparent 0 51%, #b29bff4a 58%, #c3caff45 62%, transparent 69%),
+    radial-gradient(ellipse at 20% 4%, #276571 0, transparent 54%),
+    radial-gradient(ellipse at 91% 83%, #554172 0, transparent 58%),
+    linear-gradient(126deg, #15334b, #151b39 55%, #302947);
+  background-size: 100% 100%;
+}
+#web-interaction-gallery .wi-stage :is(.wi-mark,.wi-panel,.wi-word,.wi-front,.wi-face,.wi-hover-target,.wi-smooth-row,.wi-spring-carrier button,.wi-orb,.wi-particle,.wi-smooth-dot) {
+  border: 1px solid #e7fbff8a;
+  background: var(--glass-glint), var(--glass-wall), #49729c33;
+  box-shadow: var(--glass-edge);
+  color: #f8fcff;
+  text-shadow: 0 1px 4px #101e37;
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+#web-interaction-gallery .wi-stage :is(.wi-mark,.wi-panel,.wi-front,.wi-hover-target,.wi-spring-carrier button) {
+  border-radius: 22px;
+  font-weight: 640;
+}
+#web-interaction-gallery .wi-stage .wi-mark {
+  background-color: #93b4e34d;
+}
+#web-interaction-gallery .wi-stage .wi-page {
+  background: linear-gradient(125deg,#6df7f508,#455c7b30);
+}
+#web-interaction-gallery .wi-stage .wi-page.alt {
+  background: linear-gradient(120deg,#173651e0,#443c69d9 70%,#665988ed);
+}
+#web-interaction-gallery .wi-stage .wi-page.alt .wi-mark {
+  background-color: #bcabf755;
+}
+#web-interaction-gallery .wi-stage .wi-mask {
+  color: #fff;
+  background: var(--glass-glint),linear-gradient(137deg,#a0d2e8eb 0%,#496c90ee 23%,#32475eef 55%,#7065a4ef 84%,#c4b7fbe8);
+  border-block: 1px solid #e8faffad;
+  box-shadow: inset 0 2px 3px #fbffffb5,inset 0 -3px 7px #c4b4ffb8;
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  text-shadow: 0 1px 4px #10213c;
+}
+#web-interaction-gallery .wi-stage .wi-land {
+  background:
+    radial-gradient(ellipse at 19% 24%,#a7e9f34f,transparent 38%),
+    linear-gradient(135deg,#badcf534,#34517640 50%,#ae9ded45);
+  border: 1px solid #e2eeff80;
+  border-radius: 19px;
+  box-shadow: var(--glass-edge);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+#web-interaction-gallery .wi-stage .wi-layer-label {color:#fff;text-shadow:0 1px 4px #172445}
+#web-interaction-gallery .wi-stage .wi-mountain {
+  border: 1px solid #c2efff;
+  border-radius: 18px;
+  background: linear-gradient(135deg,#bcf5f18a,#5284a24f 48%,#a9a2dc8f);
+  box-shadow: var(--glass-edge);
+  opacity: .83;
+}
+#web-interaction-gallery .wi-stage .wi-horizon {
+  opacity: 1;
+  background: linear-gradient(#a5f1fbaa 0,#7ac2db2a 4%,#263a594d 55%,#e0d5f95c);
+}
+#web-interaction-gallery .wi-stage .wi-front {background-color:#60619c88}
+#web-interaction-gallery .wi-stage .wi-face {
+  opacity: .92;
+  border-color: #e1fcffad;
+  background: var(--glass-glint),linear-gradient(142deg,#bce5fc56,#496f9845 50%,#a299e364);
+  box-shadow: inset 0 0 9px #c0dbff60;
+  /* A backdrop filter on each face would flatten the nested 3D scene in some engines. */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+#web-interaction-gallery .wi-stage .wi-panel:nth-child(even) {background-color:#8875c659}
+#web-interaction-gallery .wi-stage .wi-panel:nth-child(odd) {background-color:#60a8b854}
+#web-interaction-gallery .wi-stage .wi-hover-target {
+  background-color:#6693ad42;
+  box-shadow: var(--glass-edge), inset 0 0 24px #d0f8ff22;
+}
+#web-interaction-gallery .wi-stage .wi-hover-layer {
+  border: 1px solid #efffff9e;
+  border-radius: inherit;
+  background: var(--glass-glint),linear-gradient(130deg,#9be2f09c,#4e85ac99 36%,#7c75beab 75%,#d8c4ffa6);
+  box-shadow: inset 0 1px 4px #eaffffd9, inset 0 -3px 9px #c5b5ffaa;
+  color: white;
+}
+#web-interaction-gallery .wi-stage .wi-hover-label {text-shadow:0 1px 5px #192842}
+#web-interaction-gallery .wi-stage :is(.wi-under,.wi-line,.wi-spring-line) {
+  border-radius: 20px;
+  background: linear-gradient(180deg,#f1ffff,#a2ecf6 34%,#8997d7 72%,#e6e3ff);
+  box-shadow: 0 1px 4px #b6ecff5c;
+}
+#web-interaction-gallery .wi-stage .wi-spring-line {height:4px;opacity:.78}
+#web-interaction-gallery .wi-stage .wi-spring-edge {background:#b9f4ff;opacity:.68}
+#web-interaction-gallery .wi-stage .wi-spring-carrier button {
+  min-width:67px;min-height:53px;border-radius:18px;touch-action:none;
+  background-color:#879fd16e;
+}
+#web-interaction-gallery .wi-stage .wi-smooth-row {background-color:#29435b54}
+#web-interaction-gallery .wi-stage :is(.wi-orb,.wi-particle,.wi-smooth-dot) {
+  background:
+    radial-gradient(ellipse at 30% 18%,#fff 0 3%,#e4ffffad 6%,transparent 21%),
+    radial-gradient(ellipse at 38% 60%,#89d7ef26 15%,#6baebc2e 35%,#dddcffab 73%,#f3ffffdc 95%);
+  box-shadow: inset 0 -3px 6px #b3cbffbd,inset 1px 1px 4px #faffffc9,0 4px 7px #111d3838;
+}
+#web-interaction-gallery .wi-stage .wi-particle {width:15px;height:15px;box-shadow:inset 0 -2px 2px #afcfffbc,0 1px 4px #d5faff50}
+#web-interaction-gallery .wi-stage .wi-smooth-ghost {border-color:#fff;opacity:.78}
+#web-interaction-gallery .wi-stage .wi-frame-label {color:#fff;background:#263a56bc}
+#web-interaction-gallery .wi-stage .sculpture {filter:drop-shadow(0 8px 8px #111c3d60)}
 </style></head><body><div id="web-interaction-gallery" data-initial-effect="L04"><header class="mast"><div class="mast-inner">
   <a class="brand" href="#top" aria-label="交互图鉴首页"><i class="brand-icon" aria-hidden="true"><b></b><b></b><b></b></i><strong>Motion Atlas</strong></a>
   <span class="brand-division"></span><span class="mast-sub">交互设计手册</span>
@@ -155,7 +279,7 @@ const mark=(label='A',extra='')=>'<div class="wi-mark '+extra+'">'+label+'</div>
 const page=(label,extra='')=>'<div class="wi-page '+extra+'">'+mark(label)+'<div class="wi-line"></div></div>';
 const landscape=()=>'<div class="wi-land"><span class="wi-layer-label">背景</span><div class="wi-orb"></div><div class="wi-mountain"></div><div class="wi-horizon"></div></div>';
 const cube=()=>'<div class="wi-cube">'+['f','b','r','l','t','d'].map((x,i)=>'<div class="wi-face '+x+'">'+(i+1)+'</div>').join('')+'</div>';
-// Render a single lilac (2,3) torus knot for the shared-cover experiment.
+// Shade the shared cover against the same cyan and violet studio lights as the stage.
 let sculptureImage;
 function makeCover(){
  if(sculptureImage)return sculptureImage;
@@ -163,7 +287,6 @@ function makeCover(){
  const ctx=canvas.getContext('2d'),tau=2*Math.PI,ns=228,nr=40;
  const unit=a=>{const n=Math.hypot(...a);return a.map(x=>x/n)};
  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
- const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
  const path=t=>[(1.19+.57*Math.cos(3*t))*Math.cos(2*t),(1.19+.57*Math.cos(3*t))*Math.sin(2*t),.83*Math.sin(3*t)];
  function rotate([x,y,z]){
   const u=.86*y-.51*z,v=.51*y+.86*z;
@@ -181,12 +304,31 @@ function makeCover(){
   }rings.push(ring);
  }
  const points=rings.flat(),minX=Math.min(...points.map(q=>q.p[0])),maxX=Math.max(...points.map(q=>q.p[0])),minY=Math.min(...points.map(q=>q.p[1])),maxY=Math.max(...points.map(q=>q.p[1])),scale=Math.min(760/(maxX-minX),540/(maxY-minY));
- const light=unit([-.42,.78,.55]),half=unit([-.42,.78,1.55]),fill=unit([.8,-.16,.52]);
+ const gaussian=x=>Math.exp(-x*x);
+ function glassColor(n,center){
+  const [nx,ny,nz]=n;
+  const facing=Math.abs(nz);
+  const fresnel=.04+.96*(1-facing)**4;
+  const eta=1/1.47;
+  const bend=eta*facing-Math.sqrt(1-eta*eta*(1-facing*facing));
+  const x=center[0]+nx*bend*.95,y=center[1]+ny*bend*.95;
+  const cyan=gaussian((y-.42*x-.17)/.63);
+  const violet=gaussian((y+.72*x+.53)/.72);
+  const streak=gaussian((y-.42*x-.17)/.11);
+  const rx=2*nx*nz,ry=2*ny*nz,rz=2*nz*nz-1;
+  const panel=gaussian((ry-.38*rx-.47)/.11)*(.48+.52*gaussian((rx+.28)/.8));
+  const strip=gaussian((rx+.28*ry-.61)/.075)*(.52+.48*gaussian(rz/.75));
+  const edge=gaussian((ry+.28*rx+.67)/.18);
+  const base=[27+44*cyan+65*violet,47+93*cyan+35*violet,76+92*cyan+111*violet];
+  const lights=[.8*panel+.77*strip+.52*edge,.98*panel+.78*strip+.60*edge,panel+strip+.92*edge];
+  return base.map((v,k)=>Math.min(255,Math.round(v+25*streak+87*fresnel+lights[k]*129)));
+ }
  for(let i=0;i<ns;i++)for(let j=0;j<nr;j++){
   const pts=[rings[i][j],rings[(i+1)%ns][j],rings[(i+1)%ns][(j+1)%nr],rings[i][(j+1)%nr]];
   const n=unit([0,1,2].map(k=>pts.reduce((s,q)=>s+q.n[k],0)/4));
-  const l=Math.max(0,dot(n,light)),f=Math.max(0,dot(n,fill)),shine=Math.pow(Math.max(0,dot(n,half)),18),rim=Math.pow(1-Math.abs(n[2]),3);
-  const color=[76+107*l+21*f+70*shine+32*rim,54+113*l+20*f+75*shine+30*rim,147+84*l+33*f+50*shine+20*rim].map(x=>Math.min(255,Math.round(x)));
+  if(n[2]<0)continue;
+  const center=[0,1,2].map(k=>pts.reduce((s,q)=>s+q.p[k],0)/4);
+  const color=glassColor(n,center);
   mesh.push({pts,z:pts.reduce((s,q)=>s+q.p[2],0)/4,color:'rgb('+color.join(',')+')'});
  }
  mesh.sort((a,b)=>a.z-b.z);
@@ -200,7 +342,7 @@ function makeCover(){
 }
 function mountCover(){
  const board=document.createElement('div');board.className='sample-scene';
- const art=new Image();art.className='sculpture';art.alt='由一根淡紫色圆管绕成的三叶结封面';art.src=makeCover();
+ const art=new Image();art.className='sculpture';art.alt='青紫色液态玻璃管绕成的三叶结封面';art.src=makeCover();
  const caption=document.createElement('span');caption.className='scene-caption';caption.textContent='B / 详情封面';
  board.append(art,caption);stage.replaceChildren(board);
 }
@@ -429,6 +571,23 @@ stage.addEventListener('wheel',event=>{
  event.preventDefault();
  applyProgress(next);
 },{passive:false});
+let glintFrame=0,glintX=28,glintY=8;
+function clearGlint(){
+ cancelAnimationFrame(glintFrame);glintFrame=0;
+ stage.style.removeProperty('--light-x');stage.style.removeProperty('--light-y');
+}
+stage.addEventListener('pointermove',event=>{
+ if(reduce.checked||event.pointerType==='touch')return;
+ const rect=stage.getBoundingClientRect();
+ glintX=clamp((event.clientX-rect.left)/rect.width)*100;
+ glintY=clamp((event.clientY-rect.top)/rect.height)*100;
+ if(!glintFrame)glintFrame=requestAnimationFrame(()=>{
+  glintFrame=0;stage.style.setProperty('--light-x',glintX.toFixed(1)+'%');
+  stage.style.setProperty('--light-y',glintY.toFixed(1)+'%');
+ });
+});
+stage.addEventListener('pointerleave',clearGlint);
+reduce.addEventListener('change',clearGlint);
 slider.addEventListener('input',()=>applyProgress(slider.value));slider.addEventListener('change',save);
 damping.addEventListener('input',()=>{if(physics)physics.zeta=Number(damping.value);physicsLabels();});damping.addEventListener('change',save);
 velocity.addEventListener('input',physicsLabels);velocity.addEventListener('change',save);carry.addEventListener('change',()=>{physicsLabels();save();});
