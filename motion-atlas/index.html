@@ -66,6 +66,7 @@
 .brief{border-top:1px solid var(--line);padding-top:14px}.brief summary{list-style:none;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600}.brief summary::-webkit-details-marker{display:none}.code-icon{font:700 16px/1.2 ui-monospace,monospace;color:#7663c3}.chevron{width:7px;height:7px;border-right:1.5px solid #737086;border-bottom:1.5px solid #737086;transform:rotate(45deg);margin:0 4px 4px auto}.brief[open] .chevron{transform:rotate(225deg)}.brief-body{padding-top:14px}.brief-body label{display:block;font-size:14px;color:var(--muted-ink)}textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:#f8f7fc;color:var(--ink);padding:10px;font-size:14px;margin:4px 0 8px;resize:vertical}footer{display:flex;justify-content:space-between;gap:16px;align-items:center;margin:24px 0;padding:15px 1px 0;border-top:1px solid var(--line);color:#68677b;font-size:12px}footer span:first-child{font-weight:600;letter-spacing:-.02em}
 @media(max-width:850px){.mast-inner,.content{width:calc(100% - 32px)}.workbench{gap:12px;grid-template-columns:216px minmax(0,1fr)}.viewer{padding:15px}.intro{margin:23px 0 19px}}
 @media(max-width:680px){.mast-inner{height:52px;gap:10px}.brand-division,.mast-sub{display:none}.workbench{display:flex;flex-direction:column}.viewer,aside{width:100%}.viewer{order:-1}.intro{align-items:center}.intro p{font-size:14px;max-width:230px}.mobile-jump{display:inline-block;white-space:nowrap;text-decoration:none;background:#ece8fa;border-radius:7px;padding:7px 10px;color:#513f9e;font-size:14px}.effect-head{margin-bottom:12px}.effect-head h2{font-size:25px}.effect-head p{font-size:15px}.viewer{padding:15px}.stage-head{height:32px}#web-interaction-gallery .wi-stage{height:230px}.catalog-head{padding:13px}.wi-group .btn{min-height:39px}#web-interaction-gallery .wi-catalogue{max-height:400px}.first-controls{gap:8px}.wi-status{font-size:13px}footer{align-items:flex-start}footer span:last-child{max-width:65%}.reduce{font-size:13px}}
+#scroll-hint{margin-top:6px;font-size:14px;color:var(--muted-ink)}
 </style></head><body><div id="web-interaction-gallery" data-initial-effect="L04"><header class="mast"><div class="mast-inner">
   <a class="brand" href="#top" aria-label="交互图鉴首页"><i class="brand-icon" aria-hidden="true"><b></b><b></b><b></b></i><strong>Motion Atlas</strong></a>
   <span class="brand-division"></span><span class="mast-sub">交互设计手册</span>
@@ -86,7 +87,7 @@
         <div class="wi-stage" data-stage aria-label="交互效果演示舞台"></div>
       </div>
       <div class="controls"><div class="first-controls"><button type="button" class="btn btn-primary" data-play><span class="play-icon" aria-hidden="true"></span>播放演示</button><button class="btn btn-primary" data-enter hidden>模拟移入</button><button class="btn" data-leave hidden>模拟移出</button><span class="wi-status" data-status role="status"></span></div>
-      <div data-scroll-controls hidden><label class="form-label" for="wi-scroll">模拟滚动进度 <output data-progress>0%</output></label><input class="form-range" id="wi-scroll" type="range" min="0" max="100" value="0" step="1"></div>
+      <div data-scroll-controls hidden><label class="form-label" for="wi-scroll">滚动进度 <output data-progress>0%</output></label><input class="form-range" id="wi-scroll" type="range" min="0" max="100" value="0" step="1" aria-describedby="scroll-hint"><p id="scroll-hint">在舞台内滚动鼠标滚轮或双指滑动触控板，也可以拖动进度条。</p></div>
       <div class="direction" data-direction-controls hidden aria-label="模拟指针方向"><button class="btn" data-direction="left">从左侧</button><button class="btn" data-direction="right">从右侧</button><button class="btn" data-direction="top">从上方</button><button class="btn" data-direction="bottom">从下方</button></div>
       <div data-physics-controls hidden><label class="form-label" for="wi-damping">阻尼比 ζ <output data-damping-value></output></label><input class="form-range" id="wi-damping" type="range" min="0.2" max="2" step=".05" value="1"><div data-velocity-controls><label class="form-label" for="wi-velocity">模拟松手速度 <output data-velocity-value></output></label><input class="form-range" id="wi-velocity" type="range" min="-4" max="4" step=".25" value="3"><label class="carry"><input type="checkbox" data-carry checked>继承松手速度</label></div></div></div>
       <details class="brief"><summary><span class="code-icon" aria-hidden="true">‹ ›</span>使用这个效果<span class="chevron" aria-hidden="true"></span></summary><div class="brief-body"><label for="wi-brief">需求描述</label><textarea id="wi-brief" rows="4" readonly></textarea><button class="btn" data-use>复制需求描述</button><span data-use-status role="status"></span></div></details>
@@ -419,6 +420,15 @@ $('[data-play]').addEventListener('click',play);
 $('[data-enter]').addEventListener('click',()=>hover(true));
 $('[data-leave]').addEventListener('click',()=>hover(false));
 root.querySelectorAll('[data-direction]').forEach(b=>b.addEventListener('click',()=>{lastDirection=b.dataset.direction;hover(!inside);}));
+stage.addEventListener('wheel',event=>{
+ if(selected.group!=='scroll'||event.ctrlKey||event.metaKey||event.shiftKey||event.defaultPrevented||!event.cancelable)return;
+ if(!event.deltaY||Math.abs(event.deltaX)>Math.abs(event.deltaY))return;
+ const unit=event.deltaMode===1?16:event.deltaMode===2?stage.clientHeight:1;
+ const next=clamp(progress+event.deltaY*unit/8,0,100);
+ if(next===progress)return;
+ event.preventDefault();
+ applyProgress(next);
+},{passive:false});
 slider.addEventListener('input',()=>applyProgress(slider.value));slider.addEventListener('change',save);
 damping.addEventListener('input',()=>{if(physics)physics.zeta=Number(damping.value);physicsLabels();});damping.addEventListener('change',save);
 velocity.addEventListener('input',physicsLabels);velocity.addEventListener('change',save);carry.addEventListener('change',()=>{physicsLabels();save();});
@@ -436,7 +446,9 @@ $('#search').addEventListener('input',e=>{
 });
 function restore(state){if(!state)return;const mc=state.modelContent,pc=state.privateContent;if(typeof pc?.reduce==='boolean')reduce.checked=pc.reduce;if(mc?.effectId)select(mc.effectId,false);if(selected.group==='scroll'&&typeof pc?.progress==='number')applyProgress(pc.progress);if(selected.group==='physics'){if(Number.isFinite(mc?.dampingRatio))damping.value=clamp(mc.dampingRatio,.2,2);if(Number.isFinite(mc?.releaseVelocity))velocity.value=clamp(mc.releaseVelocity,-4,4);if(typeof mc?.carryVelocity==='boolean')carry.checked=mc.carryVelocity;physics.zeta=Number(damping.value);physicsLabels();}}
 $('[data-count]').textContent=effects.length;
-select(root.dataset.initialEffect||'L01',false);restore(window.openai?.widgetState);
+const requested=new URLSearchParams(window.location.search).get('effect');
+if(effects.some(effect=>effect.id===requested)){select(requested,false);}
+else{select(root.dataset.initialEffect||'L01',false);restore(window.openai?.widgetState);}
 window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;if(physics?.drag){physics.drag=null;physics.v=0;physics.running=true;}}else if(selected.kind==='smooth'){applyProgress(progress);}else if(physics?.running){runPhysics(physics.v,true);}});
 })();
