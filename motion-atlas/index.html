@@ -89,7 +89,7 @@
     linear-gradient(126deg, #15334b, #151b39 55%, #302947);
   background-size: 100% 100%;
 }
-#web-interaction-gallery .wi-stage :is(.wi-mark,.wi-panel,.wi-word,.wi-front,.wi-face,.wi-hover-target,.wi-smooth-row,.wi-spring-carrier button,.wi-orb,.wi-particle,.wi-smooth-dot) {
+#web-interaction-gallery .wi-stage :is(.wi-mark,.wi-panel,.wi-word,.wi-front,.wi-face,.wi-hover-target,.wi-smooth-row,.wi-spring-carrier :where(button),.wi-orb,.wi-particle,.wi-smooth-dot) {
   border: 1px solid #e7fbff8a;
   background: var(--glass-glint), var(--glass-wall), #49729c33;
   box-shadow: var(--glass-edge);
@@ -98,7 +98,7 @@
   -webkit-backdrop-filter: var(--glass-filter);
   backdrop-filter: var(--glass-filter);
 }
-#web-interaction-gallery .wi-stage :is(.wi-mark,.wi-panel,.wi-front,.wi-hover-target,.wi-spring-carrier button) {
+#web-interaction-gallery .wi-stage :is(.wi-mark,.wi-panel,.wi-front,.wi-hover-target,.wi-spring-carrier :where(button)) {
   border-radius: 22px;
   font-weight: 640;
 }
